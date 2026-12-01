@@ -15,27 +15,21 @@ class Gumdrop:
         self.velocity = 0
         self.on_ground = True
         self.jumps_left = 2
-
         self.image = pygame.image.load('gumdrop.png').convert_alpha()
         self.image = pygame.transform.scale(self.image, (80, 80))
-
         self.rect = self.image.get_rect()
         self.rect.center = (x, y)
 
     def move(self, keys, obstacles):
-
         if keys[pygame.K_LEFT]:
             self.rect.x -= self.speed
-
         if keys[pygame.K_RIGHT]:
             self.rect.x += self.speed
-            
+
 #Obstacles through a donut
         for obstacle in obstacles:
-
             if self.rect.colliderect(obstacle):
-                print("gumdrop hit a donut!")
-
+                print("gumdrop hit da donut!")
           #STOP GUMDROP FROM MOVING THROUGH THE DONUT 
                 if self.rect.centerx < obstacle.centerx:
                     self.rect.right = obstacle.left
@@ -47,12 +41,16 @@ class Gumdrop:
             self.velocity = self.jump_s
             self.jumps_left -= 1
             self.on_ground = False
-            
-    def draw(self, screen):
-        screen.blit(self.image, self.rect)
+    
+    
+    
+    
+    
+    
+    
+
 
     def update(self, ground, obstacles):
-
         self.rect.y += self.velocity
         self.velocity += self.gravity
 
@@ -62,6 +60,7 @@ class Gumdrop:
             self.velocity = 0
             self.on_ground = True
             self.jumps_left = 2
+
 
 # DONUT COLLISIONS 
         for obstacle in obstacles:
@@ -74,6 +73,8 @@ class Gumdrop:
                 self.velocity = 0
                 self.on_ground = True
                 self.jumps_left = 2
+            
+            
             
     def jump(self):
         if self.jumps_left > 0:
