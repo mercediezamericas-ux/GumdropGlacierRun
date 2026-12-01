@@ -8,10 +8,10 @@ Get excited because the best, fun-est, and coolest game is online (created by me
 This game is a multi-level game so you have to make it through both levels to win. 
 You start off in a world where the Bad Gumdrop chases you around. You must avoid the Bad Drop and the Lollipops to win. 
 You may jump on the donuts because they act as walls. However; they do just that. They don't let you pass so DO-NUT get stuck.
-You have to collect 5 coins in order to get to the next level. Every time you collect a coin the game gets harder because it gets faster. 
+You have to collect 3 coins in order to get to the next level. Every time you collect a coin the game gets harder because it gets faster. 
 
-Once you pass the level by collecting 5 coins, you will get a chance to shot the gumdrop that has been chasing you the entire time.
-If you beat him, then you win the game. I think I would also make the Bad Drop have more of a tracker. I could only figure out how to make him go up with the Good Drop. 
+Once you pass the level by collecting 3 coins, you will get a chance to shoot the Bad Drop that has been chasing you the entire time. Don't worry he doesn't fight back much. 
+If you beat him, then you win the game. 
 
 ### Things I want points for: 
 - Keyboard King : 2
@@ -29,7 +29,7 @@ If you beat him, then you win the game. I think I would also make the Bad Drop h
 - The Walls are Hard : 4 
 
 ## What I would do if i could redo the game: 
-This was fun but I struggled a little. If i could do this again, I would probably make the floor have different level changes. I think I would also have different and harder levels as the game goes on too. I think I would make the final boss round harder. 
+This was fun but I struggled a little. If i could do this again, I would probably make the floor have different level changes. I think I would also have different and harder levels as the game goes on too. I think I would make the final boss round harder. I think I would also make the Bad Drop have more of a tracker. I could only figure out how to make him go up with the Good Drop. 
 
 ## My favorite part of making the game 
 
