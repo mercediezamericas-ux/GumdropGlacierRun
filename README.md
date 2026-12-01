@@ -35,7 +35,7 @@ This was fun but I struggled a little. If i could do this again, I would probabl
 
 ```
 {
-
+Honestly, I loved working on the gravity aspect because it came together the easiest. (Kinda) Specifically on the Good Gum Drop Guy. Also my favorite part is the coins making the game go faster as you go. 
 }
   ```
 
@@ -55,3 +55,5 @@ and then once it hits the bad drop, it takes away health.
                 gumdrop_shots.remove(shot)
 }
 ```
+
+# Enjoy the game I hope you have fun playing! 
