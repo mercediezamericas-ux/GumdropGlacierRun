@@ -28,8 +28,30 @@ If you beat him, then you win the game. I think I would also make the Bad Drop h
 - Fancy Fonts : 1
 - The Walls are Hard : 4 
 
-
 ## What I would do if i could redo the game: 
 This was fun but I struggled a little. If i could do this again, I would probably make the floor have different level changes. I think I would also have different and harder levels as the game goes on too. I think I would make the final boss round harder. 
 
+## My favorite part of making the game 
 
+```
+{
+
+}
+  ```
+
+## My least favorite part of making the game 
+it just took forever to figure out 
+but basically makes a copy of the list and then I just choose to do little circles so keep it simple. 
+and then once it hits the bad drop, it takes away health. 
+```
+     {  for shot in gumdrop_shots[:]:
+            shot.x += shot_speed
+            # pink_circle 
+            pygame.draw.circle(screen, (255, 105, 180), shot.center, 10)
+            if shot.colliderect(baddrop.rect):
+                baddrop_health -= 1
+                gumdrop_shots.remove(shot)
+            elif shot.left > WIDTH:
+                gumdrop_shots.remove(shot)
+}
+```
