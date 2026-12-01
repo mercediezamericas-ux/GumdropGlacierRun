@@ -11,7 +11,22 @@ You may jump on the donuts because they act as walls. However; they do just that
 You have to collect 5 coins in order to get to the next level. Every time you collect a coin the game gets harder because it gets faster. 
 
 Once you pass the level by collecting 5 coins, you will get a chance to shot the gumdrop that has been chasing you the entire time.
-If you beat him, then you win the game. 
+If you beat him, then you win the game. I think I would also make the Bad Drop have more of a tracker. I could only figure out how to make him go up with the Good Drop. 
+
+###Things I want points for: 
+Keyboard King : 2
+Tiler : 2
+Sound Blaster : 2
+Level Up : 4 (Goes into different level if you eat 5 coins) 
+Healthy Eater : 4 (Gets faster per coin)
+Track - R - Us : 2
+Physical : 4 
+Shooter : 2 
+Terminator : 4
+Helping Hand : 3 - Vicente , Noah , Nathan Wattke 
+Shifting Screens : 2
+Fancy Fonts : 1
+The Walls are Hard : 4 
 
 
 ##What I would do if i could redo the game: 
