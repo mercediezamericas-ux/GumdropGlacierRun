@@ -386,13 +386,11 @@ if final_round and not quit_flag:
         screen.fill((30, 30, 70))
 
         final_boss(screen)
-
-        # Draw both characters
         gumdrop.draw(screen)
         baddrop.draw(screen)
 
-        # Move Gumdrop's shots
-        for shot in gumdrop_shots[:]:
+######### from video ; gumdrop shots
+        for shot  in gumdrop_shots[:]:
             shot.x += shot_speed
             pygame.draw.circle(screen, (255, 105, 180), shot.center, 10)
 
@@ -402,7 +400,8 @@ if final_round and not quit_flag:
             elif shot.left > WIDTH:
                 gumdrop_shots.remove(shot)
 
-        # Move Baddrop's shots
+######from video; baddrop shots
+                ## i want them to be automatic 
         for shot in baddrop_shots[:]:
             shot.x -= shot_speed
             pygame.draw.circle(screen, (255, 105, 180), shot.center, 10)
@@ -413,27 +412,22 @@ if final_round and not quit_flag:
             elif shot.right < 0:
                 baddrop_shots.remove(shot)
 
-        # Health display
+###############Health font and bliting #############
         health_font = pygame.font.Font('OFL.ttf', 25)
-
         screen.blit(health_font.render(
             f"Gumdrop: {gumdrop_health}", 1, (255, 255, 255)), (30, 30))
-
         screen.blit(health_font.render(
             f"Baddrop: {baddrop_health}", 1, (255, 255, 255)), (WIDTH-200, 30))
-
-        # Events
+#################
         for e in pygame.event.get():
             if e.type == pygame.QUIT:
                 quit_flag = 1
                 boss_running = False
-
             if e.type == pygame.KEYDOWN:
                 if e.key == pygame.K_SPACE:
                     shot = pygame.Rect(gumdrop.rect.right, gumdrop.rect.centery, 20, 20)
                     gumdrop_shots.append(shot)
 
-        # End boss fight
         if gumdrop_health <= 0 or baddrop_health <= 0:
             boss_running = False
 
