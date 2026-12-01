@@ -3,7 +3,8 @@ import math
 
 import pygame
 import math
-
+################## this is where i use gravity #####################
+#youtube video reference https://www.youtube.com/watch?v=vAfveKX1pSc
 class Gumdrop:
     def __init__(self, x, y):
         self.x = x
@@ -21,7 +22,6 @@ class Gumdrop:
         self.rect = self.image.get_rect()
         self.rect.center = (x, y)
 
-    # Move Gumdrop and check donut collisions
     def move(self, keys, obstacles):
 
         if keys[pygame.K_LEFT]:
@@ -29,14 +29,14 @@ class Gumdrop:
 
         if keys[pygame.K_RIGHT]:
             self.rect.x += self.speed
-
-        # Check collision with donuts
+            
+#Obstacles through a donut
         for obstacle in obstacles:
 
             if self.rect.colliderect(obstacle):
                 print("gumdrop hit a donut!")
 
-                # Stop Gumdrop from moving through the donut
+          #STOP GUMDROP FROM MOVING THROUGH THE DONUT 
                 if self.rect.centerx < obstacle.centerx:
                     self.rect.right = obstacle.left
                 else:
@@ -56,24 +56,24 @@ class Gumdrop:
         self.rect.y += self.velocity
         self.velocity += self.gravity
 
-        # Ground collision
+  #GROUND SO THAT IT WONT GO THROUGH THE GROUNG 
         if self.rect.bottom >= ground:
             self.rect.bottom = ground
             self.velocity = 0
             self.on_ground = True
             self.jumps_left = 2
 
-        # Check donut collisions
+# DONUT COLLISIONS 
         for obstacle in obstacles:
-
-            if self.rect.colliderect(obstacle):
-                print('gummy hit a donut!')
-
-                if self.velocity > 0:
-                    self.rect.bottom = obstacle.top
-                    self.velocity = 0
-                    self.on_ground = True
-                    self.jumps_left = 2
+            if not self.rect.colliderect(obstacle):
+                continue
+            #CHECK IF WORKING
+            print("gummy hit a donut!")
+            if self.velocity > 0:
+                self.rect.bottom = obstacle.top
+                self.velocity = 0
+                self.on_ground = True
+                self.jumps_left = 2
             
     def jump(self):
         if self.jumps_left > 0:

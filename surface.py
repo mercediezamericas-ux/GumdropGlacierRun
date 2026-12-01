@@ -8,12 +8,12 @@ from sky import Infinitesky
 import math
 import random
 from coin import Coin
-# from level2 import Boss
+# from level import Boss
 #game screen stuff
 ##need this for fonts
 
 
-#reference i used for help for music 
+#reference i used for help for music  
 #https://www.youtube.com/watch?v=2BikxsbkuIU
 pygame.init()
 pygame.font.init()
@@ -187,22 +187,23 @@ while running:
     pygame.display.flip()
     
     
-    
 ######################instruction screen#####################
 def instructions(screen):
     screen.fill ((180,220,245))
     title = font.render ('How to Play:' , 1 , (0,0,0))
     screen.blit(title, (150,50))
     controls = font.render('space - jump' , 1 , (0,0,0))
-    screen.blit(controls, (70, 90))
-    goal = font.render('The goal is to collect all 5 coins \n that way you can defeat the final \n boss, aka the bad drop that has been following you \n the entire game.' , 1 , (0,0,0))
-    screen.blit(goal, (80,120))
-    move = font.render('use the arrow keys to move back and forth', 1, (0,0,0))
-    screen.blit(move, (50,290))
+    screen.blit(controls, (100, 90))
+    goal = font.render('  The goal is to collect all 3 coins \n that way you can defeat \n the final boss, aka the bad drop \n that has been \n following you the entire game.' , 1 , (0,0,0))
+    screen.blit(goal, (25,120))
+    move = font.render('Use the arrow keys to move back \n and forth!', 1, (0,0,0))
+    screen.blit(move, (50,330))
     donits = font.render('you can jump on the donuts aviod the \n lolipops, but they act as walls', 1, (0,0,0), )
-    screen.blit(donits, (50,360))
+    screen.blit(donits, (50,400))
+    hint = font.render ('HINT: you can double jump', 1, (0,0,0))
+    screen.blit(hint, (100,490))
     start = font.render ('Press SPACE to start!' , 1, (0,0,0))
-    screen.blit(start, (189,500))
+    screen.blit(start, (189,550))
     return
 ###make it play after instruction screen space to continue 
 show_instructions = True
@@ -221,7 +222,7 @@ while show_instructions and not quit_flag:
                 show_instructions = False
 
     if show_instructions:
-        instructions(screen)
+         instructions(screen)
 
     pygame.display.flip()
     clock.tick(60)
@@ -265,20 +266,38 @@ while running and not quit_flag:
     gumdrop.move(keys, skystuff.obstacles)
     gumdrop.update(7 * TS * scale, skystuff.obstacles)
     baddrop.update(gumdrop)
+    if gumdrop.rect.colliderect(baddrop.rect):
+        game_over = True
+        running = 0
     
 ## ok so if gumdrop collects a coin then it adds one point
 # if gumdrop hits the obstacle then game over
+    #for donut in skystuff.obstacles:
+        #if gumdrop.rect.colliderect(donut):
+            #if not bonk_played:
+                #bonk.play()
+                #bonk_played = True
+                #break from this loop 
+            #break
+       # else:
+           # bonk_played = False
+            
+            
+            ## check all the donuts first instead
+    touching_donut = False
+
     for donut in skystuff.obstacles:
         if gumdrop.rect.colliderect(donut):
+            touching_donut = True
+
+        if touching_donut:
             if not bonk_played:
                 bonk.play()
                 bonk_played = True
-                #break from this loop 
-            break
         else:
-            bonk_played = False
+             bonk_played = False
 
-        ###yayyyy bonk works
+            ###yayyyy bonk works
             #bonk no work anymore 
 #IF BADDROP cataches you then game over 
     if gumdrop.rect.colliderect(coin.rect) and not coin_waiting:
@@ -289,7 +308,7 @@ while running and not quit_flag:
 #         coin.spawn()
         #adding the collect speed for each coin
         runner.speed += 1
-        if score.score >= 2:
+        if score.score >= 3:
             final_round = True
             running = 0
             
@@ -299,11 +318,7 @@ while running and not quit_flag:
             game_over = True
             running = 0
             break 
-    #if bad drop catches up then end game
-    if gumdrop.rect.colliderect(baddrop.rect):
-        print('got u')
-        game_over = True
-        running = 0
+      #if bad drop catches up then end game
     
     # now make coin wait bc i dont like that its going so fast 
     if coin_waiting:
@@ -380,7 +395,7 @@ if final_round and not quit_flag:
 
         dt = clock.tick(60) / 1000
         if baddrop_shoot_timer >= baddrop_shoot_delay:
-            baddrop_shots.append(pygame.Rect(baddrop.rect.left - 20, baddrop.rect.centery, 20, 20))
+            bullet = pygame.Rect(baddrop.rect.left, baddrop.rect.centery, 20, 20)  
             baddrop_shoot_timer = 0
 
         screen.fill((30, 30, 70))
@@ -390,7 +405,7 @@ if final_round and not quit_flag:
         baddrop.draw(screen)
 
 ######### from video ; gumdrop shots
-        for shot  in gumdrop_shots[:]:
+        for shot in gumdrop_shots[:]:
             shot.x += shot_speed
             pygame.draw.circle(screen, (255, 105, 180), shot.center, 10)
 
@@ -414,10 +429,8 @@ if final_round and not quit_flag:
 
 ###############Health font and bliting #############
         health_font = pygame.font.Font('OFL.ttf', 25)
-        screen.blit(health_font.render(
-            f"Gumdrop: {gumdrop_health}", 1, (255, 255, 255)), (30, 30))
-        screen.blit(health_font.render(
-            f"Baddrop: {baddrop_health}", 1, (255, 255, 255)), (WIDTH-200, 30))
+        screen.blit(health_font.render(f"Gumdrop: {gumdrop_health :}", 1, (255, 255, 255)), (30, 30))
+        screen.blit(health_font.render(f"Baddrop: {baddrop_health}", 1, (255, 255, 255)), (WIDTH-200, 30))
 #################
         for e in pygame.event.get():
             if e.type == pygame.QUIT:
@@ -427,7 +440,6 @@ if final_round and not quit_flag:
                 if e.key == pygame.K_SPACE:
                     shot = pygame.Rect(gumdrop.rect.right, gumdrop.rect.centery, 20, 20)
                     gumdrop_shots.append(shot)
-
         if gumdrop_health <= 0 or baddrop_health <= 0:
             boss_running = False
 

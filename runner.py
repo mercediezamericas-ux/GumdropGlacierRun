@@ -46,9 +46,10 @@ class Infiniteground:
             if obstacle.right <= 0:
                 self.obstacles.remove(obstacle)
             #lesson learned: you can have a for statement and if statement however
-            #beacuase its a if statement 
+            #beacuase its a if statement you can run it either way it just goes line by line and checks and then uses the if like a filter
     
         
     def draw(self, screen):
         for obstacle in self.obstacles:
-            screen.blit(pygame.transform.scale(obstacle_image,(obstacle.width, obstacle.height)),obstacle)
+            img = pygame.transform.scale(obstacle_image, (obstacle.width, obstacle.height))
+            screen.blit(img, obstacle)

@@ -40,9 +40,13 @@ class Infinitesky:
         #need to make a new list for this so that obstables know what to do
             
             #this list comphension just makes it so that obstacles will move entirely off the screen 
-        self.obstacles = [
-            obstacle for obstacle in self.obstacles
-            if obstacle.right > 0]
+        new_obstacles = []
+
+        for obstacle in self.obstacles:
+            if obstacle.right > 0:
+                new_obstacles.append(obstacle)
+
+        self.obstacles = new_obstacles
 
     def draw(self, screen):
         for obstacle in self.obstacles:

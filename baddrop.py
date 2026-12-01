@@ -1,5 +1,5 @@
 import pygame
-
+#####using gravty here
 class Baddrop:
     def __init__(self, x, y):
         self.gravity = .5
@@ -24,6 +24,9 @@ class Baddrop:
         if self.rect.y < gumdrop.rect.y:
            self.rect.y += self.speed
         elif self.rect.y >gumdrop.rect.y:
-            self.rect.y -= self.speed 
+            self.rect.y -= self.speed
+            
+            
+            
     def draw(self, screen):
         screen.blit(self.image, self.rect)

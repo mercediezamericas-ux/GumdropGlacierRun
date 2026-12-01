@@ -5,7 +5,6 @@ class Coin:
     def __init__ (self, width, height):
         self.image = pygame.image.load('coin.png').convert_alpha ()
         self.image = pygame.transform.scale(self.image, (40,40))
-        
         self.width = width
         self.height = height
         self.rect = self.image.get_rect()
